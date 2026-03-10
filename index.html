@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#184b3a" />
+    <title>BJJ Brackets</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>BJJ Brackets</h1>
+      <p>Simple single-elimination tournament board</p>
+    </header>
+
+    <main class="container">
+      <section class="panel controls">
+        <label>
+          Division name
+          <input id="divisionName" type="text" placeholder="Adult White -70kg" />
+        </label>
+
+        <label>
+          Athletes (one per line)
+          <textarea id="athletesInput" rows="8" placeholder="Alex Ramos&#10;Jamie Kim&#10;... "></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="buildBtn">Build Bracket</button>
+          <button id="shuffleBtn" class="secondary">Shuffle</button>
+          <button id="resetBtn" class="danger">Reset</button>
+        </div>
+
+        <p class="hint">Tip: add 2+ athletes. Byes are auto-advanced.</p>
+      </section>
+
+      <section class="panel board">
+        <div class="board-header">
+          <h2 id="boardTitle">No bracket yet</h2>
+          <span id="championBadge" class="badge" hidden></span>
+        </div>
+        <div id="bracket" class="bracket"></div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

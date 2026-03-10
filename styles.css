@@ -1,0 +1,231 @@
+:root {
+  --bg: #f4f3ee;
+  --panel: #ffffff;
+  --ink: #1f2b24;
+  --muted: #5f6e65;
+  --brand: #184b3a;
+  --brand-soft: #e3efe9;
+  --line: #d5ddd8;
+  --danger: #b4413a;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(21, 36, 31, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, #dde8e2 0%, transparent 45%),
+    radial-gradient(circle at 90% 24%, #efe9d9 0%, transparent 38%),
+    var(--bg);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.topbar {
+  padding: 18px 20px 10px;
+}
+
+.topbar h1 {
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.container {
+  padding: 14px 20px 28px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.controls {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafcfb;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 170px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #3f6b5a;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.board {
+  padding: 12px;
+  overflow: auto;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.board-header h2 {
+  margin: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.bracket {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  min-height: 300px;
+}
+
+.round {
+  min-width: 220px;
+  display: grid;
+  gap: 10px;
+}
+
+.round h3 {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.match {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fcfdfd;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.fighter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #f3f7f5;
+}
+
+.fighter span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fighter.win {
+  border-color: #6d9f8d;
+  background: #e3efe9;
+}
+
+.fighter button {
+  padding: 6px 8px;
+  font-size: 0.82rem;
+}
+
+.fighter button.pick {
+  background: #2f5d4e;
+}
+
+.fighter button.clear {
+  background: #7a8c84;
+}
+
+.bye {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  .round {
+    min-width: 200px;
+  }
+}
